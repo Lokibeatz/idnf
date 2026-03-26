@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>BetJam - Ishtirok</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .logo {
+            background: #2c3e4e;
+            padding: 16px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+        .logo img {
+            height: 50px;
+            width: auto;
+            max-width: 80%;
+        }
+        .lang-switch {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+        }
+        .lang-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .lang-btn.active {
+            background: #2c7da0;
+            font-weight: bold;
+        }
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .header {
+            background: #2c3e4e;
+            color: white;
+            padding: 8px 20px 24px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 24px 20px 32px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #1e2a36;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .phone-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .phone-row select {
+            width: 100px;
+            padding: 14px 12px;
+            font-size: 1rem;
+            border: 1px solid #cfdfed;
+            border-radius: 24px;
+            background: #fefefe;
+            font-family: inherit;
+        }
+        .phone-row input {
+            flex: 1;
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            border: 1px solid #cfdfed;
+            border-radius: 24px;
+            background: #fefefe;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+        }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+        .btn-submit:active {
+            transform: scale(0.98);
+            background: #1f5e7a;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            padding: 16px 20px 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .phone-hint, .id-hint {
+            font-size: 0.7rem;
+            color: #5f7f9e;
+            margin-top: 4px;
+            margin-left: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">
+            <img src="https://apk-betjam.com/assets/img/logo.webp" alt="BetJam">
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn active" data-lang="uz">UZ</button>
+            </div>
+        </div>
+        <div class="header">
+            <h1 id="headerTitle">🎮 Ishtirok</h1>
+            <p id="headerSub">ID, telefon va Telegram yuboring</p>
+        </div>
+        <div class="content">
+            <form id="raffleForm">
+                <div class="form-group">
+                    <label id="labelId">🎮 Sizning ID *</label>
+                    <input type="text" id="gameId" inputmode="numeric" pattern="\d*" placeholder="160XXXXXXX (kamida 10 ta raqam)" required>
+                    <div id="idHint" class="id-hint">Faqat raqamlar, 160 bilan boshlanadi, kamida 10 ta raqam</div>
+                </div>
+                <div class="form-group">
+                    <label id="labelPhone">📞 Telefon raqami *</label>
+                    <div class="phone-row">
+                        <select id="countryCode">
+                            <option value="+7">🇷🇺 +7 (Rossiya)</option>
+                            <option value="+998">🇺🇿 +998 (O‘zbekiston)</option>
+                        </select>
+                        <input type="tel" id="phoneNumber" placeholder="90 123 45 67" required>
+                    </div>
+                    <div id="phoneHint" class="phone-hint">Kodsiz raqamni kiriting, faqat raqamlar</div>
+                </div>
+                <div class="form-group">
+                    <label id="labelTelegram">📱 Telegram @username *</label>
+                    <input type="text" id="telegramUser" placeholder="@username" required>
+                    <div id="telegramHint" class="phone-hint">Aloqa uchun @username</div>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn">Arizani yuborish</button>
+            </form>
+            <div id="formMessage" class="message"></div>
+        </div>
+        <footer id="footerText">Maʼlumotlaringiz tashkilotchiga yuboriladi.</footer>
+    </div>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbHxvdG4elOTDT2QHbn3CRYW5dllUT1XATIyMYpw8yhY1-1TdzlEWN-bcur8cqCOzF/exec';
+
+        const translations = {
+            ru: {
+                headerTitle: "🎮 Участие",
+                headerSub: "Отправьте ID, телефон и Telegram",
+                labelId: "🎮 Ваш ID *",
+                idHint: "Только цифры, начинается с 160, минимум 10 цифр",
+                idPlaceholder: "160XXXXXXX (минимум 10 цифр)",
+                labelPhone: "📞 Номер телефона *",
+                phoneHint: "Введите номер без кода, только цифры",
+                labelTelegram: "📱 Telegram @username *",
+                telegramHint: "Ваш @username для связи",
+                submitBtn: "Отправить заявку",
+                footer: "Ваши данные будут отправлены организатору.",
+                countryOptions: {
+                    ru: "🇷🇺 +7 (Россия)",
+                    uz: "🇺🇿 +998 (Узбекистан)"
+                },
+                errors: {
+                    idRequired: "Введите ID игрового аккаунта",
+                    idDigits: "ID должен содержать только цифры",
+                    idStart: "ID должен начинаться с 160",
+                    idLength: "ID должен содержать минимум 10 цифр",
+                    phoneRequired: "Введите номер телефона",
+                    phoneInvalid: "Некорректный номер. Для {country} нужно {count} цифр после кода",
+                    telegramRequired: "Введите Telegram @username",
+                    success: "✅ Заявка отправлена! Ожидайте подтверждения.",
+                    serverError: "Не удалось отправить",
+                    connectionError: "❌ Ошибка соединения. Проверьте интернет и URL скрипта."
+                }
+            },
+            uz: {
+                headerTitle: "🎮 Ishtirok",
+                headerSub: "ID, telefon va Telegram yuboring",
+                labelId: "🎮 Sizning ID *",
+                idHint: "Faqat raqamlar, 160 bilan boshlanadi, kamida 10 ta raqam",
+                idPlaceholder: "160XXXXXXX (kamida 10 ta raqam)",
+                labelPhone: "📞 Telefon raqami *",
+                phoneHint: "Kodsiz raqamni kiriting, faqat raqamlar",
+                labelTelegram: "📱 Telegram @username *",
+                telegramHint: "Aloqa uchun @username",
+                submitBtn: "Arizani yuborish",
+                footer: "Maʼlumotlaringiz tashkilotchiga yuboriladi.",
+                countryOptions: {
+                    ru: "🇷🇺 +7 (Rossiya)",
+                    uz: "🇺🇿 +998 (O‘zbekiston)"
+                },
+                errors: {
+                    idRequired: "ID ni kiriting",
+                    idDigits: "ID faqat raqamlardan iborat bo‘lishi kerak",
+                    idStart: "ID 160 bilan boshlanishi kerak",
+                    idLength: "ID kamida 10 ta raqamdan iborat bo‘lishi kerak",
+                    phoneRequired: "Telefon raqamini kiriting",
+                    phoneInvalid: "Noto‘g‘ri raqam. {country} uchun koddan keyin {count} ta raqam kerak",
+                    telegramRequired: "Telegram @username ni kiriting",
+                    success: "✅ Ariza yuborildi! Tasdiqlashni kuting.",
+                    serverError: "Yuborilmadi",
+                    connectionError: "❌ Ulanish xatosi. Internet va skript URL ni tekshiring."
+                }
+            }
+        };
+
+        let currentLang = 'uz';
+
+        const elements = {
+            headerTitle: document.getElementById('headerTitle'),
+            headerSub: document.getElementById('headerSub'),
+            labelId: document.getElementById('labelId'),
+            idHint: document.getElementById('idHint'),
+            labelPhone: document.getElementById('labelPhone'),
+            phoneHint: document.getElementById('phoneHint'),
+            labelTelegram: document.getElementById('labelTelegram'),
+            telegramHint: document.getElementById('telegramHint'),
+            submitBtn: document.getElementById('submitBtn'),
+            footer: document.getElementById('footerText'),
+            gameIdInput: document.getElementById('gameId'),
+            countrySelect: document.getElementById('countryCode')
+        };
+
+        function updateLanguage() {
+            const t = translations[currentLang];
+            elements.headerTitle.textContent = t.headerTitle;
+            elements.headerSub.textContent = t.headerSub;
+            elements.labelId.textContent = t.labelId;
+            elements.idHint.textContent = t.idHint;
+            elements.labelPhone.textContent = t.labelPhone;
+            elements.phoneHint.textContent = t.phoneHint;
+            elements.labelTelegram.textContent = t.labelTelegram;
+            elements.telegramHint.textContent = t.telegramHint;
+            elements.submitBtn.textContent = t.submitBtn;
+            elements.footer.textContent = t.footer;
+            // Обновляем плейсхолдер ID
+            elements.gameIdInput.placeholder = t.idPlaceholder;
+            // Обновляем текст опций выбора страны
+            const options = elements.countrySelect.options;
+            options[0].text = t.countryOptions.ru;
+            options[1].text = t.countryOptions.uz;
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentLang = btn.dataset.lang;
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateLanguage();
+            });
+        });
+        updateLanguage();
+
+        const form = document.getElementById('raffleForm');
+        const messageDiv = document.getElementById('formMessage');
+        const gameIdInput = document.getElementById('gameId');
+        const countrySelect = document.getElementById('countryCode');
+        const phoneInput = document.getElementById('phoneNumber');
+        const telegramInput = document.getElementById('telegramUser');
+
+        function updatePhonePlaceholder() {
+            const country = countrySelect.value;
+            if (country === '+7') {
+                phoneInput.placeholder = '912 345 67 89';
+                phoneInput.maxLength = 10;
+            } else {
+                phoneInput.placeholder = '90 123 45 67';
+                phoneInput.maxLength = 9;
+            }
+        }
+        countrySelect.addEventListener('change', updatePhonePlaceholder);
+        updatePhonePlaceholder();
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const t = translations[currentLang].errors;
+
+            let gameIdRaw = gameIdInput.value.trim();
+            const countryCode = countrySelect.value;
+            const phoneNumber = phoneInput.value.trim();
+            const telegramUser = telegramInput.value.trim();
+
+            const digitsOnly = gameIdRaw.replace(/\D/g, '');
+            if (!digitsOnly) {
+                showMessage(t.idRequired, 'error');
+                return;
+            }
+            if (digitsOnly.length < 10) {
+                showMessage(t.idLength, 'error');
+                return;
+            }
+            if (!digitsOnly.startsWith('160')) {
+                showMessage(t.idStart, 'error');
+                return;
+            }
+            const gameId = digitsOnly;
+
+            const phoneDigits = phoneNumber.replace(/\D/g, '');
+            if (!gameId) {
+                showMessage(t.idRequired, 'error');
+                return;
+            }
+            if (!phoneDigits) {
+                showMessage(t.phoneRequired, 'error');
+                return;
+            }
+            if (!telegramUser) {
+                showMessage(t.telegramRequired, 'error');
+                return;
+            }
+            let validLength = false;
+            let countryName = '';
+            if (countryCode === '+7') {
+                validLength = phoneDigits.length === 10;
+                countryName = currentLang === 'ru' ? 'России' : 'Rossiya';
+            } else if (countryCode === '+998') {
+                validLength = phoneDigits.length === 9;
+                countryName = currentLang === 'ru' ? 'Узбекистана' : "O‘zbekiston";
+            }
+            if (!validLength) {
+                const expected = countryCode === '+7' ? '10' : '9';
+                const msg = t.phoneInvalid.replace('{country}', countryName).replace('{count}', expected);
+                showMessage(msg, 'error');
+                return;
+            }
+
+            const fullPhone = countryCode + phoneDigits;
+            const formData = new FormData();
+            formData.append('gameId', gameId);
+            formData.append('phone', fullPhone);
+            formData.append('telegram', telegramUser);
+
+            const submitBtn = form.querySelector('.btn-submit');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = currentLang === 'ru' ? 'Отправка...' : 'Yuborilmoqda...';
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                if (response.ok) {
+                    showMessage(t.success, 'success');
+                    form.reset();
+                    updatePhonePlaceholder();
+                    // Плейсхолдер ID восстанавливается после сброса формы
+                    elements.gameIdInput.placeholder = translations[currentLang].idPlaceholder;
+                } else {
+                    let errorText = t.serverError;
+                    try {
+                        const errorData = await response.text();
+                        if (errorData) errorText = errorData;
+                    } catch(e) {}
+                    showMessage('❌ ' + errorText, 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showMessage(t.connectionError, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            setTimeout(() => {
+                messageDiv.className = 'message';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
